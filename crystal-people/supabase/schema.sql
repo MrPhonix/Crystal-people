@@ -14,3 +14,4 @@ create table if not exists reviews (
 -- RLS on with no policies: the public key can read nothing.
 -- Only the app server (service role key) can access the table.
 alter table reviews enable row level security;
+grant select, insert, update on table public.reviews to service_role;
